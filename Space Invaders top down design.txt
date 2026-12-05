@@ -1,0 +1,65 @@
+This file is meant to be an overview of how we plan to design Space Invaders, It will include intended classes their corresponding members.
+
+mainMenuClass - Optional
+	This class should allow the user to choose between two options, quiting and playing the game, when the user selects play game it should call runApp
+	from the App class.
+
+App Class - Mandatory
+	This class would be in charge of running all the game logic
+	
+	Public Members:
+		runApp, This should be the only public member, this function should take no arguments and should start the game
+	Private members:
+		a linked list / vector of all enemy projectiles (I recommend looking at vectors for these)
+		A linked list / vector of all friendly projectiles
+		A player class
+		a timer
+		everything necessary to draw in sfml
+
+		a game over function that return highscore and displays a game over screen, then destroys itself
+
+Projectile Class - Mandatory
+	This class should contain a "hitbox", a friendly vs enemy identifier, along with some kind of rule for how it should move, 
+	It could possibly be helpful to have this as a parent class and having two child classes one for enemy bullets and one for friendly bullets
+
+	ADD A COPY CONSTRUCTOR
+
+	Expected functions: 
+		draw(screen)
+			This function should take in the screen as a parameter then draw the projectile to the screen
+		move(deltaTime)
+			This function should take in deltaTime(google if needed) then appropriately  update the position of the projectile
+Player Class - Mandatory
+	This class should represent the player, it should contain a health component along with functions to move it via input
+	
+	Expected functions:
+		draw(screen)
+			This function should take in the screen as a parameter then draw the player at the correct location
+		Move(deltaTime)
+			This function should take the users input then adjust its position accordingly
+		shoot()
+			This function should only be called when the user presses shoot, return a projectile that appears as if it was shot from the 				player.
+		checkIfHit(projectileArray)
+			This function should take in a list of all enemy projectiles, it should then see if any projectiles collided with its hitbox
+
+Enemy Class (invaders) - Mandatory
+	This class should represent the enemy space ships, it should move down the screen and shoot down at the player
+	
+	Expected functions:
+		draw(screen)
+			Symmetrical to the other functions described above
+		Move(deltaTime)
+			This function should move the invader down the screen according to deltaTime, can be fancy or simple
+		shoot(newProjectile)
+			Return an enemy projectile that spowns at the enemies current position
+		isHit(friendlyProjectileArray)
+			Checks if any of the friendly bullets collides with hitbox, if yes return how many points this enemy is worth, if no return 0
+Barrier Class - Optional
+	This class should represent the shield infront of the player, it should only take damage from enemy bullets
+
+	Expected function:
+		draw(screen)
+			Same as above
+		checkIfHit(enemyProjectileArray)
+			if hit return 1
+		
