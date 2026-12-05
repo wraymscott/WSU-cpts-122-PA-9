@@ -10,4 +10,8 @@ Group Name: INSERT HERE
 
 Group Members: Christine, Juan, Wray
 
-For this project we are planning to do a recreation pf space invaders :)
+For this project we are planning to do a recreation of space invaders :)
+
+AI DISCLAIMERS:
+ AI was used to bundle sfml into the repo so we didn't all have to install sfml
+ AI was used to verify sfml was installed by generating a "hello world" test
