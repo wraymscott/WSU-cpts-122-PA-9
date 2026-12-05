@@ -4,7 +4,7 @@ mainMenuClass - Optional
 	This class should allow the user to choose between two options, quiting and playing the game, when the user selects play game it should call runApp
 	from the App class.
 
-App Class - Mandatory
+App Class - Mandatory - WRAY CLAIMS THIS
 	This class would be in charge of running all the game logic
 	
 	Public Members:
