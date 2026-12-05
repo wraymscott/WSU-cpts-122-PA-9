@@ -2,11 +2,11 @@
 
 class Player
 {
-   public:
+	public:
 
-	   void Player();
+	void Player();
 
-private:
+	private:
 
 
 
