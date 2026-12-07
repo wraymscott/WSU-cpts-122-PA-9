@@ -27,7 +27,7 @@ int SpaceInvadersApp::runApp() {
 			player.moveLeft(deltaTime);
 		}
 		else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
-			player.moveRight(deltaTime);
+			player.moveRight(deltaTime, SCREEN_WIDTH);
 		}
 
 		draw();

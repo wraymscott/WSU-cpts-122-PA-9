@@ -31,14 +31,21 @@ void Player::draw(sf::RenderWindow& gameWindow)
 
 void Player::moveLeft(float deltaTime)
 {
-	position.x -= moveSpeed * deltaTime;
-	playerSprite.setPosition(sf::Vector2f(position));
+	if (position.x > 0) {
+		position.x -= moveSpeed * deltaTime;
+		playerSprite.setPosition(sf::Vector2f(position));
+	}
 }
 
-void Player::moveRight(float deltaTime)
+void Player::moveRight(float deltaTime, int screenWidth)
 {
-	position.x += moveSpeed * deltaTime;
-	playerSprite.setPosition(sf::Vector2f(position));
+	if (position.x >= screenWidth - playerSprite.getTextureRect().size.x) {
+		return;
+	}
+	else {
+		position.x += moveSpeed * deltaTime;
+		playerSprite.setPosition(sf::Vector2f(position));
+	}
 }
 
 int Player::isHit()

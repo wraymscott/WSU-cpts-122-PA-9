@@ -16,7 +16,7 @@ class Player
 	int getHealth();
 	void draw(sf::RenderWindow& gameWindow);
 	void moveLeft(float deltaTime);
-	void moveRight(float deltaTime);
+	void moveRight(float deltaTime, int screenWidth);
 
 	int isHit(); // TODO REQUIRES PROJECTILE CLASS
 	int shoot(); // TODO REQUIRES PROJECTILE CLASS
