@@ -28,7 +28,7 @@ private:
   sf::Vector2u screenSize;
   sf::RenderWindow gameWindow; 
 
-  Player player;
+  Player* player;
 
   // Entity Vectors
   std::vector<Invader> enemies;

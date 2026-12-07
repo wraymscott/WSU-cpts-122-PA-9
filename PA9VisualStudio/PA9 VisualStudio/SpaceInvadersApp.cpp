@@ -13,7 +13,7 @@ SpaceInvadersApp::SpaceInvadersApp() {
 
 int SpaceInvadersApp::runApp() { 
 	
-	while (player.isAlive()) // Main game loop
+	while (player->isAlive()) // Main game loop
   {
 
   }; 
