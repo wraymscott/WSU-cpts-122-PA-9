@@ -1,13 +1,32 @@
 #pragma once
 
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <stdexcept>
+
+const std::string PLAYER_IMAGE_PATH = "assets/images/player.png";
+
 class Player
 {
 	public:
 
-	void Player();
+	Player(int defaultHealth = 3, float defaultMoveSpeed = 2,
+		sf::Vector2<int> startPosition = { 0, 0 });
+
+	int getHealth();
+	void draw(sf::RenderWindow gameWindow);
+	void moveLeft(float deltaTime);
+	void moveRight(float deltaTime);
+
+	int isHit(); // TODO REQUIRES PROJECTILE CLASS
+	int shoot(); // TODO REQUIRES PROJECTILE CLASS
 
 	private:
-
-
-
+	
+	sf::Texture playerTexture;
+	sf::Sprite playerSprite;
+	
+	int health;
+	float moveSpeed;
+	sf::Vector2<int> position;
 };
