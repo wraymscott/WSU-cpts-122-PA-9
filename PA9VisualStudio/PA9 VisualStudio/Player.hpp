@@ -10,11 +10,11 @@ class Player
 {
 	public:
 
-	Player(int defaultHealth = 3, float defaultMoveSpeed = 2,
+	Player(int defaultHealth = 3, float defaultMoveSpeed = 250,
 		sf::Vector2<int> startPosition = { 0, 0 });
 
 	int getHealth();
-	void draw(sf::RenderWindow gameWindow);
+	void draw(sf::RenderWindow& gameWindow);
 	void moveLeft(float deltaTime);
 	void moveRight(float deltaTime);
 

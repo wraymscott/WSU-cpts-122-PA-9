@@ -1,19 +1,23 @@
 #include <SFML/Graphics.hpp>
 #include "MainMenu.hpp"
+#include "SpaceInvadersApp.hpp"
 
+int main() {
+    sf::RenderWindow window(sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "Space Invaders");
+    window.setFramerateLimit(FRAMERATE);
 
-int main()
-{
+    MainMenu menu(window);
 
-  MainMenu menu;
-  menu.getChoice();
-  
-  while (menu.getChoice() != 2) { // Menu Loop
-    menu.displayMenu();
-    if (menu.getChoice() == 1) { // Run App
-        //TODO
+    while (window.isOpen()) {
+        int choice = menu.displayMenu(); 
+        if (choice == 1) {
+            SpaceInvadersApp gameApp(window);
+            gameApp.runApp();
+        }
+        else if (choice == 2) {
+            window.close();
+        }
     }
-  }
 
-  return 0;
+    return 0;
 }

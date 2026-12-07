@@ -14,7 +14,7 @@ class MainMenu
 {
  public:
      //constructor
-  MainMenu();
+  MainMenu(sf::RenderWindow& defaultWindow);
 
   //since this is just a menu i shouldnt need a destructor 
   //nor a copy constructor but a getter is necessary for 
@@ -23,7 +23,7 @@ class MainMenu
   int getChoice()const;  // returns the choice made by the user (1 for play, 2 for exit)
 
   //function for printing the menu
-  void displayMenu();
+  int displayMenu();
 
  private:
 
@@ -32,7 +32,7 @@ class MainMenu
 //SFML has not been used much so most of this is looked up from internet
 // searching "in general, what does a menu need in c++ sfml"
 
-  sf::RenderWindow window; //this will be the window for main menu
+  sf::RenderWindow& window; //this will be the window for main menu
   sf::Font font;// this will be the font for the text
 
   sf::Text GameTitle; // game title text (Space Invaders)

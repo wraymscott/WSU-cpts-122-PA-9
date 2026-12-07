@@ -1,22 +1,44 @@
 #include "SpaceInvadersApp.hpp"
 
-SpaceInvadersApp::SpaceInvadersApp() {
-
-	// Initialization of screen
-	screenSize.x = SCREEN_WIDTH;
-	screenSize.y = SCREEN_HEIGHT;
-
-	gameWindow.setSize(screenSize);
-    gameWindow.setFramerateLimit(FRAMERATE);
-
+SpaceInvadersApp::SpaceInvadersApp(sf::RenderWindow& window)
+: screenSize(SCREEN_WIDTH, SCREEN_HEIGHT)
+, gameWindow(window)
+, player(3, 300.f, sf::Vector2i(SCREEN_WIDTH / 2, SCREEN_HEIGHT - 50))
+, score(0)
+{
+	gameWindow.setFramerateLimit(FRAMERATE);
 }
-
-int SpaceInvadersApp::runApp() { 
+int SpaceInvadersApp::runApp() {
 	
-	while (player->isAlive()) // Main game loop
-  {
+	sf::Clock clock;
 
-  }; 
+	while (gameWindow.isOpen() && player.getHealth()) // Main game loop
+	{
+	
+		while (const std::optional event = gameWindow.pollEvent()) { // Did user close window?
+			if (event->is<sf::Event::Closed>()) {
+				gameWindow.close();
+			}
+		}
 
+		float deltaTime = clock.restart().asSeconds();
+
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) { // Make player go left
+			player.moveLeft(deltaTime);
+		}
+		else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
+			player.moveRight(deltaTime);
+		}
+
+		draw();
+	}
+	return 0;
 }
 
+void SpaceInvadersApp::draw()
+{
+	gameWindow.clear();
+	player.draw(gameWindow);
+
+	gameWindow.display();
+}

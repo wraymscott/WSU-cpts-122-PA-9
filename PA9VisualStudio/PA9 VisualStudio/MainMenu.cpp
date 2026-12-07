@@ -3,7 +3,7 @@
 using std::cout;
 using std::endl;
 
-MainMenu::MainMenu()
+MainMenu::MainMenu(sf::RenderWindow& defaultWindow)
     // USED CLAUDE TO DEBUG
     // kept getting errors shown below:
     // no default constructor exists for class "sf::Text"
@@ -12,7 +12,7 @@ MainMenu::MainMenu()
     // couldnt figure this out asked claude and it said to put it
     // above the body insted of inside the body
     : choice(0), 
-      window(sf::VideoMode({800, 600}), "Space Invaders"),
+      window(defaultWindow),
 // makes a window size 800x600 with title Space Invaders
       GameTitle(font),
       PlayButtonText(font),
@@ -67,48 +67,39 @@ int MainMenu::getChoice() const
 	return choice; 
 }
 
-void MainMenu::displayMenu() 
-{ 
-    while (window.isOpen())
-    {
-      while (const std::optional user = window.pollEvent())
-      {
-          if (user->is<sf::Event::Closed>()) //if the window gets closed all together
-          {
-            choice = 2;
-            window.close();
-          }
+int MainMenu::displayMenu() {
+    choice = 0;
 
-          //if 1 of the 2 options gets chosen
-          if (const auto* key = user->getIf<sf::Event::KeyPressed>())
-          {
-              //if 1 gets pressed
-            if (key->code == sf::Keyboard::Key::Num1)
-            {
-              //so if they choose 1
-              choice = 1;
-              window.close();
+    while (window.isOpen()) {
+        while (const std::optional user = window.pollEvent()) {
+            if (user->is<sf::Event::Closed>()) {
+                choice = 2;
+                window.close();
+                return choice;
             }
 
-            //else if 2 gets clicked
-            else if (key->code == sf::Keyboard::Key::Num2)
-            {
-                //if they choose exit or 2
-              choice = 2;
-              window.close();
+            if (const auto* key = user->getIf<sf::Event::KeyPressed>()) {
+                if (key->code == sf::Keyboard::Key::Num1) {
+                    choice = 1;
+                    return choice; // Leave window open for the game loop
+                }
+                else if (key->code == sf::Keyboard::Key::Num2) {
+                    choice = 2;
+                    window.close();
+                    return choice;
+                }
             }
-          }
-      }
+        }
 
-      window.clear(sf::Color::Black);//makes the window black
-
-      window.draw(containerBox);
-      window.draw(GameTitle);
-      window.draw(playButton);
-      window.draw(PlayButtonText);
-      window.draw(exitButton);
-      window.draw(ExitButtonText);
-
-      window.display();
+        window.clear(sf::Color::Black);
+        window.draw(containerBox);
+        window.draw(GameTitle);
+        window.draw(playButton);
+        window.draw(PlayButtonText);
+        window.draw(exitButton);
+        window.draw(ExitButtonText);
+        window.display();
     }
+
+    return choice;
 }

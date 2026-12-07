@@ -23,7 +23,8 @@ int Player::getHealth()
 	return health;
 }
 
-void Player::draw(sf::RenderWindow gameWindow)
+
+void Player::draw(sf::RenderWindow& gameWindow)
 {
 	gameWindow.draw(playerSprite);
 }
