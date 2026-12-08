@@ -53,7 +53,19 @@ int Player::isHit()
 	return 0;
 }
 
-int Player::shoot()
+FriendlyProjectile Player::shoot()
 {
-	return 0;
+	if (shootTimer.getElapsedTime().asSeconds() > .5) { // player can shoot
+		sf::Vector2f playerCenter(position);
+		playerCenter.x += playerSprite.getTextureRect().size.x / 2; // Adds half of the players size so bullet shoots from the center of the player
+
+		FriendlyProjectile firedBullet{ sf::Vector2f(playerCenter) };
+
+		shootTimer.restart(); // shooting is back on cooldown
+
+		return firedBullet;
+	}
+	
+	FriendlyProjectile firedBullet{ sf::Vector2f(0, -500) }; // Spawn bullet off screen
+ 	return firedBullet;
 }

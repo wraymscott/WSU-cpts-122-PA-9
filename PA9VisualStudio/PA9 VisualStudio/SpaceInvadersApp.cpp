@@ -33,10 +33,26 @@ int SpaceInvadersApp::runApp() {
 		}
 
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space)) { // Shoot
-			// TO DO ADD SHOOTING
+			FriendlyProjectile newBullet = player.shoot();
+			friendlyProjectiles.push_back(newBullet);
 		}
 
 		#pragma endregion
+
+		std::vector<int> outOfBoundsBullets;
+		for (int i = 0; i < friendlyProjectiles.size(); i++) { // iterate through all friendly bullets and move them
+			friendlyProjectiles[i].move(deltaTime);
+			if (friendlyProjectiles[i].getBounds().getCenter().y < 0) {
+				outOfBoundsBullets.push_back(i);
+			}
+		}
+
+		//Delete all the out of bound bullets
+		for (int i = static_cast<int>(outOfBoundsBullets.size()) - 1; i >= 0; i--) {
+			friendlyProjectiles.erase(friendlyProjectiles.begin() + outOfBoundsBullets[i]);
+		}
+
+		std::cout << friendlyProjectiles.size() << std::endl;
 
 		draw();
 	}
@@ -47,6 +63,10 @@ void SpaceInvadersApp::draw()
 {
 	gameWindow.clear();
 	player.draw(gameWindow);
+
+	for (int i = 0; i < friendlyProjectiles.size(); i++) { // loop through all bullets and draw them
+		friendlyProjectiles[i].draw(gameWindow);
+	}
 
 	gameWindow.display();
 }

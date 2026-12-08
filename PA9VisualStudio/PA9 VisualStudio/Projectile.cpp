@@ -1,8 +1,8 @@
 #include "Projectile.hpp"
 
-Projectile::Projectile(sf::Vector2f size, sf::Vector2f position, sf::Vector2f vel, bool friendlyflagger)
+Projectile::Projectile(sf::Vector2f size, sf::Vector2f position, sf::Vector2f vel)
 //this will be a be an initializer list that will initialize the shape, velocity, and friendly variables
-	: shape(size),velocity(vel), friendly(friendlyflagger)
+: shape(size),velocity(vel)
 {
 	//set the origin of the bullet at its center
 	//using float since the brackets dont allow for a double
@@ -23,7 +23,6 @@ Projectile::Projectile(const Projectile & copy)
 {
 	shape = copy.shape;
 	velocity = copy.velocity;
-	friendly = copy.friendly;
 }
 
 //destructor for the projectile
@@ -51,12 +50,6 @@ void Projectile::draw(sf::RenderWindow & window) const
 sf::FloatRect Projectile::getBounds() const
 {
 	return shape.getGlobalBounds();
-}
-
-//returns if the projectile is friendly or not
-bool Projectile::isFriendly() const
-{
-	return friendly;
 }
 
 //returns if the projectile is off the screen or not

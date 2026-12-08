@@ -3,6 +3,8 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <stdexcept>
+#include "EnemyProjectile.hpp"
+#include "FriendlyProjectile.hpp"
 
 const std::string PLAYER_IMAGE_PATH = "assets/images/player.png";
 
@@ -19,13 +21,15 @@ class Player
 	void moveRight(float deltaTime, int screenWidth);
 
 	int isHit(); // TODO REQUIRES PROJECTILE CLASS
-	int shoot(); // TODO REQUIRES PROJECTILE CLASS
+	FriendlyProjectile shoot(); // TODO REQUIRES PROJECTILE CLASS
 
 	private:
 	
 	sf::Texture playerTexture;
 	sf::Sprite playerSprite;
 	
+	sf::Clock shootTimer;
+
 	int health;
 	float moveSpeed;
 	sf::Vector2<int> position;

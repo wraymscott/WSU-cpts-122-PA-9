@@ -5,16 +5,14 @@
 #include <SFML/Window.hpp>
 #include <vector>
 #include "Player.hpp"
-
+#include "EnemyProjectile.hpp"
+#include "FriendlyProjectile.hpp"
 
 constexpr unsigned int SCREEN_WIDTH = 800;
 constexpr unsigned int SCREEN_HEIGHT = 800;
 constexpr unsigned int FRAMERATE = 60;
 
 
-//class Invader;
-//class FriendlyProjectile;
-//class InvaderProjectile;
 
 class SpaceInvadersApp
 {
@@ -36,8 +34,8 @@ private:
 
   // Entity Vectors
   //std::vector<Invader> enemies;
-  //std::vector<InvaderProjectile> enemyProjectiles;
-  //std::vector<FriendlyProjectile> friendlyProjectiles;
+  std::vector<EnemyProjectile> enemyProjectiles;
+  std::vector<FriendlyProjectile> friendlyProjectiles;
 
   int score;
 
