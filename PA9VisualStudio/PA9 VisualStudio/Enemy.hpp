@@ -10,7 +10,7 @@ class Enemy
 {
 public:
 	Enemy(float x, float y, int startHealth = 1, int pointValue = 10,
-		const std::string& imagePath = "assets/enemy_weak.png"); // takes the starting position of the enemy
+		const std::string& imagePath = "assets/images/enemy_weak.png"); // takes the starting position of the enemy
 
 	void draw(sf::RenderWindow& window); // draws the enemy to the window App
 
