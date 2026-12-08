@@ -13,7 +13,7 @@ MainMenu::MainMenu(sf::RenderWindow& defaultWindow)
     // above the body insted of inside the body
     : choice(0), 
       window(defaultWindow),
-// makes a window size 800x600 with title Space Invaders
+
       GameTitle(font),
       PlayButtonText(font),
       ExitButtonText(font)
