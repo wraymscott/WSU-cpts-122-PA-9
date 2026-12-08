@@ -12,6 +12,7 @@ SpaceInvadersApp::SpaceInvadersApp(sf::RenderWindow& window)
 int SpaceInvadersApp::runApp() {
 	
 	sf::Clock clock;
+	std::srand(sf::Mouse::getPosition(gameWindow).x); // Seed random using the cursor position
 
 	while (gameWindow.isOpen() && player.getHealth()) // Main game loop
 	{
@@ -39,6 +40,15 @@ int SpaceInvadersApp::runApp() {
 		}
 
 		#pragma endregion
+
+		// Enemy firing
+		float fireChance = std::min((score / 200.0f) * 0.002f, 0.0002f); // Magic numbers, jist is that fire rate scales off score, to a max of .002% per enemy
+		for (int i = 0; i < enemies.size(); i++) {
+			if ((std::rand() % 100) / 100.0f < fireChance) {
+				enemyProjectiles.push_back(enemies[i].shoot());
+			}
+		}
+
 
 		std::vector<int> outOfBoundsBullets;
 		for (int i = 0; i < friendlyProjectiles.size(); i++) { // iterate through all friendly bullets and move them
