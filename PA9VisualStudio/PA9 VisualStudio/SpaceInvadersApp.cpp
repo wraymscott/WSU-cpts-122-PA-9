@@ -47,12 +47,16 @@ int SpaceInvadersApp::runApp() {
 			}
 		}
 
+		if (player.isHit(enemyProjectiles)) { // Player got hit
+			outOfBoundsBullets.insert(outOfBoundsBullets.begin(), player.isHit(enemyProjectiles)); // Add the index of the bullet that hit player to get deleted
+				;
+		}
+		
 		//Delete all the out of bound bullets
 		for (int i = static_cast<int>(outOfBoundsBullets.size()) - 1; i >= 0; i--) {
 			friendlyProjectiles.erase(friendlyProjectiles.begin() + outOfBoundsBullets[i]);
 		}
 
-		std::cout << friendlyProjectiles.size() << std::endl;
 
 		draw();
 	}

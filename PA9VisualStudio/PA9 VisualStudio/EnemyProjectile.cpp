@@ -10,3 +10,8 @@ EnemyProjectile::EnemyProjectile(sf::Vector2f position)
 	velocity.x = 0;
 	velocity.y = 500;
 }
+
+sf::FloatRect EnemyProjectile::getHitBox()
+{
+	return shape.getGlobalBounds();
+}

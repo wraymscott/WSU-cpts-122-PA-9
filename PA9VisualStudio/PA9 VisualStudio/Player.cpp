@@ -48,8 +48,18 @@ void Player::moveRight(float deltaTime, int screenWidth)
 	}
 }
 
-int Player::isHit()
+int Player::isHit(std::vector<EnemyProjectile>& invaderProjectiles)
 {
+	for (int i = 0; i < invaderProjectiles.size(); i++) {
+		sf::FloatRect enemyHitbox = invaderProjectiles[i].getHitBox();
+		sf::FloatRect playerHitbox = playerSprite.getGlobalBounds();
+		if (playerHitbox.findIntersection(enemyHitbox).has_value()) {
+			// Hit
+			health -= 1;
+			return i; 
+		}
+	}
+
 	return 0;
 }
 

@@ -9,4 +9,5 @@ public:
 
 	EnemyProjectile(sf::Vector2f position);
 
+	sf::FloatRect getHitBox();
 };

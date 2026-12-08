@@ -12,3 +12,8 @@ FriendlyProjectile::FriendlyProjectile(sf::Vector2f position)
 	velocity.x = 0;
 	velocity.y = -500;
 }
+
+sf::FloatRect FriendlyProjectile::getHitBox()
+{
+	return shape.getGlobalBounds();
+}

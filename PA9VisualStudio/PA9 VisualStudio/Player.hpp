@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <stdexcept>
+#include <vector>
 #include "EnemyProjectile.hpp"
 #include "FriendlyProjectile.hpp"
 
@@ -20,8 +21,8 @@ class Player
 	void moveLeft(float deltaTime);
 	void moveRight(float deltaTime, int screenWidth);
 
-	int isHit(); // TODO REQUIRES PROJECTILE CLASS
-	FriendlyProjectile shoot(); // TODO REQUIRES PROJECTILE CLASS
+	int isHit(std::vector<EnemyProjectile>& invaderProjectiles);
+	FriendlyProjectile shoot(); 
 
 	private:
 	
