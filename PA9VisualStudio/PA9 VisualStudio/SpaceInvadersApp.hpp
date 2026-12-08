@@ -4,9 +4,11 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
 #include <vector>
+
 #include "Player.hpp"
 #include "EnemyProjectile.hpp"
 #include "FriendlyProjectile.hpp"
+#include "Enemy.hpp"
 
 constexpr unsigned int SCREEN_WIDTH = 800;
 constexpr unsigned int SCREEN_HEIGHT = 800;
@@ -33,7 +35,7 @@ private:
   Player player;
 
   // Entity Vectors
-  //std::vector<Invader> enemies;
+  std::vector<Enemy> enemies;
   std::vector<EnemyProjectile> enemyProjectiles;
   std::vector<FriendlyProjectile> friendlyProjectiles;
 

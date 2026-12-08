@@ -32,7 +32,7 @@ static const sf::Texture& loadTexture(const std::string& path)
 }
 
 Enemy::Enemy(float x, float y, int startHealth, int pointValue, const std::string& imagePath)
-	: sprite(loadTexture(imagePath)), speed(30.f), health(startHealth), points(pointValue),
+	: sprite(loadTexture(imagePath)), speed(10.f), health(startHealth), points(pointValue),
 	elapsed(0.f), startX(x)
 {
 	sprite.setPosition({ x, y }); // starting position

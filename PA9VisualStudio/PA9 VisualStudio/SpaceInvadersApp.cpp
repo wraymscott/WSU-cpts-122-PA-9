@@ -7,6 +7,7 @@ SpaceInvadersApp::SpaceInvadersApp(sf::RenderWindow& window)
 , score(0)
 {
 	gameWindow.setFramerateLimit(FRAMERATE);
+	spawnWave(enemies);
 }
 int SpaceInvadersApp::runApp() {
 	
@@ -46,17 +47,32 @@ int SpaceInvadersApp::runApp() {
 				outOfBoundsBullets.push_back(i);
 			}
 		}
-
-		if (player.isHit(enemyProjectiles)) { // Player got hit
-			outOfBoundsBullets.insert(outOfBoundsBullets.begin(), player.isHit(enemyProjectiles)); // Add the index of the bullet that hit player to get deleted
-				;
-		}
 		
-		//Delete all the out of bound bullets
-		for (int i = static_cast<int>(outOfBoundsBullets.size()) - 1; i >= 0; i--) {
-			friendlyProjectiles.erase(friendlyProjectiles.begin() + outOfBoundsBullets[i]);
+		for (int i = enemies.size() - 1; i >= 0; i--) {
+			int points = enemies[i].isHit(friendlyProjectiles);
+			if (points > 0) {
+				score += points;
+				enemies.erase(enemies.begin() + i);
+			}
 		}
 
+		// Move bullets and check if they are out of bounds
+		for (int i = enemyProjectiles.size() - 1; i >= 0; i--) {
+			enemyProjectiles[i].move(deltaTime);
+			if (enemyProjectiles[i].getBounds().getCenter().y > SCREEN_HEIGHT) {
+				enemyProjectiles.erase(enemyProjectiles.begin() + i);
+			}
+		}
+
+		//Move all enemies
+		for (int i = 0; i < enemies.size(); i++) {
+			enemies[i].move(deltaTime);
+		}
+
+		// Respawn enemies
+		if (enemies.size() == 0) {
+			spawnWave(enemies);
+		}
 
 		draw();
 	}
@@ -70,6 +86,14 @@ void SpaceInvadersApp::draw()
 
 	for (int i = 0; i < friendlyProjectiles.size(); i++) { // loop through all bullets and draw them
 		friendlyProjectiles[i].draw(gameWindow);
+	}
+
+	for (int i = 0; i < enemyProjectiles.size(); i++) {
+		enemyProjectiles[i].draw(gameWindow);
+	}
+
+	for (int i = 0; i < enemies.size(); i++) {
+		enemies[i].draw(gameWindow);
 	}
 
 	gameWindow.display();
