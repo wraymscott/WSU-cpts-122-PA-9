@@ -21,7 +21,9 @@ int SpaceInvadersApp::runApp() {
 			}
 		}
 
-		float deltaTime = clock.restart().asSeconds();
+		float deltaTime = clock.restart().asSeconds(); // Calculate deltaTime
+
+		#pragma region User Input
 
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) { // Make player go left
 			player.moveLeft(deltaTime);
@@ -29,6 +31,12 @@ int SpaceInvadersApp::runApp() {
 		else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
 			player.moveRight(deltaTime, SCREEN_WIDTH);
 		}
+
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space)) { // Shoot
+			// TO DO ADD SHOOTING
+		}
+
+		#pragma endregion
 
 		draw();
 	}
