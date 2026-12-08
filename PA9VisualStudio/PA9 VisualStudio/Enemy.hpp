@@ -37,21 +37,21 @@ private:
 class StrongEnemy : public Enemy // toughest enemy, worth the most points
 {
 public:
-	StrongEnemy(float x, float y) : Enemy(x, y, 3, 30, "assets/enemy_strong.png") {}
+	StrongEnemy(float x, float y) : Enemy(x, y, 3, 30, "assets/images/enemy_strong.png") {}
 };
 
 
 class MediumEnemy : public Enemy  // middle row
 {
 public:
-	MediumEnemy(float x, float y) : Enemy(x, y, 2, 20, "assets/enemy_medium.png") {}
+	MediumEnemy(float x, float y) : Enemy(x, y, 2, 20, "assets/images/enemy_medium.png") {}
 };
 
 
 class WeakEnemy : public Enemy // WEakest enemy dies in one hit
 {
 public:
-	WeakEnemy(float x, float y) : Enemy(x, y, 1, 10, "assets/enemy_weak.png") {}
+	WeakEnemy(float x, float y) : Enemy(x, y, 1, 10, "assets/images/enemy_weak.png") {}
 };
 
 
