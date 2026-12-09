@@ -30,6 +30,7 @@ class Player
 	sf::Sprite playerSprite;
 	
 	sf::Clock shootTimer;
+	sf::Clock invincibleTimer;
 
 	int health;
 	float moveSpeed;

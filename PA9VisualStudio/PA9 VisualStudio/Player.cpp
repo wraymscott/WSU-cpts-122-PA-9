@@ -54,9 +54,13 @@ int Player::isHit(std::vector<EnemyProjectile>& invaderProjectiles)
 		sf::FloatRect enemyHitbox = invaderProjectiles[i].getHitBox();
 		sf::FloatRect playerHitbox = playerSprite.getGlobalBounds();
 		if (playerHitbox.findIntersection(enemyHitbox).has_value()) {
-			// Hit
-			health -= 1;
-			return i; 
+			if (invincibleTimer.getElapsedTime().asSeconds() > 1.f) {
+				// Hit
+				health -= 1;
+				invincibleTimer.restart();
+
+				return i; 
+			}
 		}
 	}
 

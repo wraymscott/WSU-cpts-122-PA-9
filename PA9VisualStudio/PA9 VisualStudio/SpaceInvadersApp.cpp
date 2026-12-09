@@ -79,6 +79,8 @@ int SpaceInvadersApp::runApp() {
 			enemies[i].move(deltaTime);
 		}
 
+		player.isHit(enemyProjectiles); // Check if player got hit
+
 		// Respawn enemies
 		if (enemies.size() == 0) {
 			spawnWave(enemies);
