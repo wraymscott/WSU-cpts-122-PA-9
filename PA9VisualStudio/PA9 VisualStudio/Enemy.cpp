@@ -58,8 +58,16 @@ void Enemy::move(float deltaTime)
 
 EnemyProjectile Enemy::shoot()  // returns enemy projectile that starts at the lower center of enemy
 {
-	sf::Vector2f pos = sprite.getPosition();
-	return EnemyProjectile({ pos.x + 20.f, pos.y + 30.f }); // projectile only needs a position
+	if (shootCooldown.getElapsedTime().asSeconds() > 3.0) { // Can enemy shoot
+		sf::Vector2f pos = sprite.getPosition();
+
+		shootCooldown.restart(); // shooting is back on cooldown
+
+		return EnemyProjectile({ pos.x + 20.f, pos.y + 30.f }); // projectile only needs a position
+	}
+	else {
+		return EnemyProjectile({ -100.f, 0.f }); // spawn bullet off screen
+	}
 }
 
 

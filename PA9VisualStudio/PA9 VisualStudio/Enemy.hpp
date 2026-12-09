@@ -24,6 +24,7 @@ public:
 private:
 
 	sf::Sprite sprite; // image of the enemy's body (also its hitbox)
+	sf::Clock shootCooldown;
 
 	float speed; // pixels per second
 	int health;

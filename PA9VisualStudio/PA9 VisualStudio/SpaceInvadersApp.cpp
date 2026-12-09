@@ -22,7 +22,6 @@ int SpaceInvadersApp::runApp() {
 				gameWindow.close();
 			}
 		}
-
 		float deltaTime = clock.restart().asSeconds(); // Calculate deltaTime
 
 		#pragma region User Input
@@ -41,10 +40,11 @@ int SpaceInvadersApp::runApp() {
 
 		#pragma endregion
 
-		// Enemy firing
-		float fireChance = std::min((score / 200.0f) * 0.002f, 0.0002f); // Magic numbers, jist is that fire rate scales off score, to a max of .002% per enemy
+		float fireRate = std::min(0.1f + score * 0.0002f, 0.3f);
+		float chance = fireRate * deltaTime;
+
 		for (int i = 0; i < enemies.size(); i++) {
-			if ((std::rand() % 100) / 100.0f < fireChance) {
+			if (std::rand() / (float)RAND_MAX < chance) {
 				enemyProjectiles.push_back(enemies[i].shoot());
 			}
 		}
