@@ -17,7 +17,7 @@ Instruction: Launch the exe found in PA9VisualStudio, follow the menu to play th
 
 Controls: A to go left, D to go right, and Space to shoot
 
-Youtube video link: INSERT HERE
+Youtube video link: https://youtu.be/laf0dn5hlFI
 
 Assets:
  For our player and enemy sprites we used assets found here https://opengameart.org/content/assets-for-a-space-invader-like-game

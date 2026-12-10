@@ -1,6 +1,6 @@
 # WSU-cpts-122-PA-9
 
-Project Name: INSERT HERE
+Project Name: Space Invaders Recreation
 
 Project Description: The final programming assignment for WSU cpts 122 using sfml(or an equivalent) to make some kind of graphical app
 
@@ -11,6 +11,9 @@ Group Members: Christine, Juan, Wray
 Lab Sections: 
  Juan: 3
  Wray: 3
+ Christine: 2
+
+Video Link: https://youtu.be/laf0dn5hlFI
 
 Instruction: Launch the exe found in PA9VisualStudio, follow the menu to play the game or exit
 
