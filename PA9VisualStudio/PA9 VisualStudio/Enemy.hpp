@@ -49,7 +49,7 @@ public:
 };
 
 
-class WeakEnemy : public Enemy // WEakest enemy dies in one hit
+class WeakEnemy : public Enemy // Weakest enemy dies in one hit
 {
 public:
 	WeakEnemy(float x, float y) : Enemy(x, y, 1, 10, "assets/images/enemy_weak.png") {}

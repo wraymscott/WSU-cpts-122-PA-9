@@ -156,6 +156,7 @@
     <ClCompile Include="FriendlyProjectile.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Projectile.cpp" />
+    <ClCompile Include="tests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Enemy.hpp" />
@@ -164,6 +165,7 @@
     <ClInclude Include="Projectile.hpp" />
     <ClCompile Include="MainMenu.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClInclude Include="tests.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainMenu.hpp" />

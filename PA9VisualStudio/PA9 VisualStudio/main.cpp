@@ -1,8 +1,15 @@
 #include <SFML/Graphics.hpp>
 #include "MainMenu.hpp"
 #include "SpaceInvadersApp.hpp"
+#include "tests.hpp"
 
 int main() {
+    testPlayer playerTests;
+    playerTests.runTests();
+
+    testProjectile projectileTests;
+    projectileTests.runTests();
+
     sf::RenderWindow window(sf::VideoMode({ SCREEN_WIDTH, SCREEN_HEIGHT }), "Space Invaders");
     window.setFramerateLimit(FRAMERATE);
 
