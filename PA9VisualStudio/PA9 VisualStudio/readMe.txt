@@ -11,7 +11,7 @@ Group Members: Christine, Juan, Wray
 Lab Sections: 
  Juan: 3
  Wray: 3
- Christine: 
+ Christine: 2
 
 Instruction: Launch the exe found in PA9VisualStudio, follow the menu to play the game or exit
 
